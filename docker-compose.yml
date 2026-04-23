@@ -1,0 +1,15 @@
+services:
+  llm-service:
+    build: .
+    container_name: cyber-phys-nlp-llm
+    ports:
+      - "11434:11434"
+      - "8000:8000"
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+      OLLAMA_INTERNAL_URL: "http://127.0.0.1:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  ollama_data:
