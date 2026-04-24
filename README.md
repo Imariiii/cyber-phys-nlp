@@ -4,6 +4,8 @@
 
 ## Постановка задачи
 
+Задание на Четверку
+
 — Бизнес-задача
 
 Заказчик — провайдер сотовой связи. В рамках повышения удержания пользователей открыта
@@ -35,32 +37,32 @@
 
 ## Результат
 
-В ходе выполнения лабораторной работы собран Docker-контейнер на **Ubuntu 22.04** с **Python 3.12**: внутри работают **Ollama** с моделью **qwen2.5:0.5b** (порт **11434**) и **FastAPI** с одним эндпоинтом `POST /chat`, пересылающим запросы в Ollama `/api/chat` (порт **8000**). С хоста к Ollama обращаются скрипты на **requests** — `scripts/test_ollama_from_host.py` и `scripts/run_10_prompts_ollama.py`.
+В ходе выполнения лабораторной работы собран Docker-контейнер на Ubuntu 22.04 с Python 3.12: внутри работают Ollama с моделью qwen2.5:0.5b (порт 11434) и FastAPI с одним эндпоинтом `POST /chat`, пересылающим запросы в Ollama `/api/chat` (порт 8000). С хоста к Ollama обращаются скрипты на requests — `scripts/test_ollama_from_host.py` и `scripts/run_10_prompts_ollama.py`.
 
 ## Инструкция по установке и запуску
 
-Все команды — из **корня репозитория**.
+Все команды — из корня репозитория.
 
-1. **Клонирование**
+1. Клонирование
 
    ```bash
    git clone <URL_этого_репозитория>.git
    cd cyber-phys-nlp
    ```
 
-2. **Сборка образа**
+2. Сборка образа
 
    ```bash
    docker compose build
    ```
 
-3. **Запуск**
+3. Запуск
 
    ```bash
    docker compose up -d
    ```
 
-4. **Ожидание готовности** (первый запуск: в логах будет `pulling` модели, затем старт uvicorn)
+4. Ожидание готовности (первый запуск: в логах будет `pulling` модели, затем старт uvicorn)
 
    ```bash
    docker compose logs -f llm-service
@@ -68,7 +70,7 @@
 
    Дождитесь строк uvicorn о прослушивании `0.0.0.0:8000`.
 
-5. **Проверка Ollama** (ответ JSON, HTTP 200):
+5. Проверка Ollama (ответ JSON, HTTP 200):
 
    ```bash
    curl -sS http://127.0.0.1:11434/api/tags
@@ -80,7 +82,7 @@
    docker compose exec llm-service ollama run qwen2.5:0.5b "Ответь одним словом: ОК"
    ```
 
-6. **Проверка FastAPI** (тело ответа — JSON Ollama, как у `/api/chat`, HTTP 200):
+6. Проверка FastAPI (тело ответа — JSON Ollama, как у `/api/chat`, HTTP 200):
 
    ```bash
    curl -sS http://127.0.0.1:8000/chat \
@@ -100,7 +102,7 @@ python3 -m pip install -r requirements-host.txt
 
 Общие переменные: `OLLAMA_BASE_URL` (по умолчанию `http://127.0.0.1:11434`), `OLLAMA_MODEL` (по умолчанию `qwen2.5:0.5b`).
 
-**Один запрос** — `scripts/test_ollama_from_host.py`:
+Один запрос — `scripts/test_ollama_from_host.py`:
 
 ```bash
 python3 scripts/test_ollama_from_host.py "Напиши простой код калькулятора на Python"
@@ -108,7 +110,7 @@ python3 scripts/test_ollama_from_host.py "Напиши простой код к�
 
 Полный JSON ответа: `python3 scripts/test_ollama_from_host.py --raw "тест"`.
 
-**Десять встроенных промптов подряд** — `scripts/run_10_prompts_ollama.py`: 
+Десять встроенных промптов подряд — `scripts/run_10_prompts_ollama.py`: 
 
 ```bash
 python3 scripts/run_10_prompts_ollama.py
